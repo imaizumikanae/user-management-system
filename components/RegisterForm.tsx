@@ -1,72 +1,89 @@
+import { Alert, Box, Button, TextField } from "@mui/material";
 import React from "react";
-import { useForm, SubmitHandler, Controller } from "react-hook-form";
-import { TextField, Box, Typography,  } from "@mui/material";
+import { SubmitHandler, useForm } from "react-hook-form";
 import { createUser } from "../utils/api";
-
 interface RegisterFormInputs {
   name: string;
   email: string;
   role: string;
 }
-
 interface RegisterFormProps {
   onSuccess?: () => void;
   onError?: (error: any) => void;
   disabled?: boolean;
 }
-
 const RegisterForm: React.FC<RegisterFormProps> = ({
   onSuccess,
   onError,
-  disabled,
+  disabled = false,
 }) => {
   const {
-    control,
+    register,
     handleSubmit,
     formState: { errors },
   } = useForm<RegisterFormInputs>();
-
-  const onSubmit = async (data: RegisterFormInputs) => {
+  const [error, setError] = React.useState<string | null>(null);
+  const [success, setSuccess] = React.useState<boolean>(false);
+  const onSubmit: SubmitHandler<RegisterFormInputs> = async (data) => {
     try {
-      const user = await createUser(data);
-      console.log("登録成功:", user);
-      onSuccess?.();
-    } catch (error) {
-      console.error("登録エラー:", error);
-      onError?.(error);
+      await createUser({ name: data.name, email: data.email, role: data.role });
+      setSuccess(true);
+      setError(null);
+      if (onSuccess) onSuccess();
+    } catch (err) {
+      setError("ユーザーの登録に失敗しました。" + err);
+      setSuccess(false);
+      if (onError) onError(err);
     }
   };
-
   return (
     <Box sx={{ maxWidth: 400, mx: "auto", mt: 4 }}>
-      <Typography variant="h5" gutterBottom>
-        新規登録
-      </Typography>
+      {error && <Alert severity="error">{error}</Alert>}
+      {success && <Alert severity="success">登録が完了しました。</Alert>}
       <form onSubmit={handleSubmit(onSubmit)}>
-        <Controller
-          name="name"
-          control={control}
-          render={({ field }) => (
-            <TextField {...field} label="名前" placeholder="名前" />
-          )}
+        <TextField
+          label="名前"
+          fullWidth
+          margin="normal"
+          {...register("name", { required: "名前は必須です。" })}
+          error={!!errors.name}
+          helperText={errors.name?.message}
         />
-        <Controller
-          name="email"
-          control={control}
-          render={({ field }) => (
-            <TextField {...field} label="メール" placeholder="メール" />
-          )}
+        <TextField
+          label="メール"
+          type="email"
+          fullWidth
+          margin="normal"
+          {...register("email", {
+            required: "メールは必須です。",
+            pattern: {
+              value: /^\S+@\S+$/i,
+              message: "有効なメールアドレスを入力してください。",
+            },
+          })}
+          error={!!errors.email}
+          helperText={errors.email?.message}
         />
-        <Controller
-          name="role"
-          control={control}
-          render={({ field }) => (
-            <TextField {...field} label="役割" placeholder="役割" />
-          )}
+        <TextField
+          label="役職"
+          fullWidth
+          margin="normal"
+          {...register("role", { required: "ロール設定は必須です。" })}
+          error={!!errors.role}
+          helperText={errors.role?.message}
         />
+        <Button
+          type="submit"
+          variant="contained"
+          color="primary"
+          fullWidth
+          sx={{ mt: 2 }}
+          disabled={disabled}
+        >
+          登録
+        </Button>
       </form>
     </Box>
   );
 };
-
 export default RegisterForm;
