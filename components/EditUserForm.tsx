@@ -65,7 +65,7 @@ const EditUserForm: React.FC<EditUserFormProps> = ({
       setError(null);
       if (onSuccess) onSuccess();
     } catch (err) {
-      setError("ユーザーの登録に失敗しました。" + err);
+      setError("ユーザーの編集に失敗しました。" + err);
       setSuccess(false);
       if (onError) onError(err);
     }
@@ -73,13 +73,12 @@ const EditUserForm: React.FC<EditUserFormProps> = ({
   return (
     <Box sx={{ maxWidth: 400, mx: "auto", mt: 4 }}>
       {error && <Alert severity="error">{error}</Alert>}
-      {success && <Alert severity="success">登録が完了しました。</Alert>}
+      {success && <Alert severity="success">編集が完了しました。</Alert>}
       <Typography variant="h5" gutterBottom>
         ユーザー情報編集
       </Typography>
       <form onSubmit={handleSubmit(onSubmit)}>
         <TextField
-          label="名前"
           fullWidth
           margin="normal"
           {...register("name", { required: "名前は必須です。" })}
@@ -87,7 +86,6 @@ const EditUserForm: React.FC<EditUserFormProps> = ({
           helperText={errors.name?.message}
         />
         <TextField
-          label="メール"
           type="email"
           fullWidth
           margin="normal"
@@ -102,7 +100,6 @@ const EditUserForm: React.FC<EditUserFormProps> = ({
           helperText={errors.email?.message}
         />
         <TextField
-          label="役職"
           fullWidth
           margin="normal"
           {...register("role", { required: "ロール設定は必須です。" })}
