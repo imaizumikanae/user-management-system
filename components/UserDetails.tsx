@@ -30,7 +30,7 @@ const UserDetails: React.FC<UserDetailsProps> = ({ userId }) => {
 
   return (
     <Box sx={{ mt: 5, px: 5 }}>
-      <Typography variant="h4" gutterBottom sx={{ fontWeight: "bold" }}>
+      <Typography variant="h4" gutterBottom >
         ユーザー詳細
       </Typography>
 
@@ -44,13 +44,13 @@ const UserDetails: React.FC<UserDetailsProps> = ({ userId }) => {
       >
         <CardContent>
           <Typography variant="body1" sx={{ mb: 1 }}>
-            <strong>名前:</strong> {user?.name}
+            名前:{user?.name}
           </Typography>
           <Typography variant="body1" sx={{ mb: 1 }}>
-            <strong>メール:</strong> {user?.email}
+            メール:{user?.email}
           </Typography>
           <Typography variant="body1">
-            <strong>役割:</strong> {user?.role}
+            役割:{user?.role}
           </Typography>
         </CardContent>
       </Card>
