@@ -2,9 +2,10 @@ import { User } from "../types/User";
 import React from "react";
 import { useState } from "react";
 import CustomCard from "./parts/CustomCard";
-import { Alert, Button, Card, Link, Typography } from "@mui/material";
+import { Alert, Button, Link, Typography } from "@mui/material";
 import CustomButton from "./parts/CustomButton";
 import { softDeleteUser } from "@/utils/api";
+import CustomModal from "./parts/CustomModal";
 
 interface UserListProps {
   users: User[];
@@ -13,24 +14,32 @@ interface UserListProps {
 const UserList: React.FC<UserListProps> = ({ users }) => {
   const [displayUsers, setDisplayUsers] = useState<User[]>(users);
   const [error, setError] = useState<string>("");
+  const [modalOpen, setModalOpen] = useState<boolean>(false);
+  const [targetUserId, setTargetUserId] = useState<number | null>(null);
 
   const deleteUser = async (id: number) => {
-    try {
-      const confirmed = confirm("本当にこのユーザーを削除しますか？");
-      if (!confirmed) {
-        return;
-      }
-      await softDeleteUser(id);
-      onDelete(id);
-    } catch (err) {
-      setError("ユーザーの削除に失敗しました。");
-    }
+    setTargetUserId(id);
+    setModalOpen(true);
   };
 
   const onDelete = (userId: number) => {
     setDisplayUsers((prevUsers) =>
       prevUsers.filter((user) => user.id !== userId)
     );
+  };
+
+  const confirm = async () => {
+    if (targetUserId === null) return;
+
+    try {
+      await softDeleteUser(targetUserId);
+      onDelete(targetUserId);
+    } catch (err) {
+      setError("ユーザーの削除に失敗しました。");
+    } finally {
+      setModalOpen(false);
+      setTargetUserId(null);
+    }
   };
 
   return (
@@ -74,6 +83,13 @@ const UserList: React.FC<UserListProps> = ({ users }) => {
           }
         />
       ))}
+      <CustomModal
+        open={modalOpen}
+        title="確認"
+        content="本当に削除しますか？"
+        onClose={() => setModalOpen(false)}
+        onConfirm={confirm}
+      />
     </>
   );
 };
