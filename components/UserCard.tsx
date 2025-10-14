@@ -1,4 +1,5 @@
 import {
+  Alert,
   Button,
   Card,
   CardActions,
@@ -6,14 +7,31 @@ import {
   Typography,
 } from "@mui/material";
 import Link from "next/link";
-import React from "react";
+import React, { useState } from "react";
 import { User } from "../types/User";
-import DeleteUserButton from "./DeleteUserButton";
+import CustomButton from "./parts/CustomButton";
+import { softDeleteUser } from "@/utils/api";
+
 interface UserCardProps {
   user: User;
   onDelete: (userId: number) => void;
 }
 const UserCard: React.FC<UserCardProps> = ({ user, onDelete }) => {
+  const [error, setError] = useState<string>("");
+
+  const deleteUser = async (id: number) => {
+    try {
+      const confirmed = confirm("本当にこのユーザーを削除しますか？");
+      if (!confirmed) {
+        return;
+      }
+      await softDeleteUser(id);
+      onDelete(id);
+    } catch (err) {
+      setError("ユーザーの削除に失敗しました。");
+    }
+  };
+
   return (
     <Card sx={{ minWidth: 275, mb: 2 }}>
       <CardContent>
@@ -27,10 +45,17 @@ const UserCard: React.FC<UserCardProps> = ({ user, onDelete }) => {
         <Button size="small" component={Link} href={`/users/${user.id}/edit`}>
           編集
         </Button>
-        <Button size="small" component={Link} href={`/users/${user.id}/details`}>
+        <Button
+          size="small"
+          component={Link}
+          href={`/users/${user.id}/details`}
+        >
           詳細
         </Button>
-        <DeleteUserButton userId={user.id} onDelete={onDelete} />
+        {error && <Alert severity="error">{error}</Alert>}
+        <CustomButton variantType="danger" onClick={() => deleteUser(user.id)}>
+          削除
+        </CustomButton>
       </CardActions>
     </Card>
   );
