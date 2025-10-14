@@ -86,6 +86,7 @@ const UserList: React.FC<UserListProps> = ({ users }) => {
       <CustomModal
         open={modalOpen}
         title="確認"
+        type="delete"
         content="本当に削除しますか？"
         onClose={() => setModalOpen(false)}
         onConfirm={confirm}

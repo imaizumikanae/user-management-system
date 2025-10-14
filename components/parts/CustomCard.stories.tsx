@@ -22,6 +22,14 @@ export const Default: Story = {
         <CustomButton variantType="danger">アクション2</CustomButton>
       </>
     ),
+    sx: {
+      boxShadow: 10,
+      transition: "transform 0.2s, box-shadow 0.3s",
+      "&:hover": {
+        transform: "scale(1.05)",
+        boxShadow: 12,
+      },
+    },
   },
 };
 

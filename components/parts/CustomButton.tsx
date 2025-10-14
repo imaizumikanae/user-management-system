@@ -7,6 +7,7 @@ interface CustomButtonProps extends ButtonProps {
 
 const CustomButton: React.FC<CustomButtonProps> = ({
   variantType = "primary",
+  sx,
   ...props
 }) => {
   let color: ButtonProps["color"] = "primary";
@@ -26,7 +27,12 @@ const CustomButton: React.FC<CustomButtonProps> = ({
 
   return (
     <>
-      <Button color={color} variant="contained" {...props}></Button>
+      <Button
+        color={color}
+        variant="outlined"
+        {...props}
+        sx={{ ...sx, transition: "transform 0.2s, background-color 0.3s" }}
+      ></Button>
     </>
   );
 };
