@@ -1,5 +1,5 @@
 import React from "react";
-import { Modal, Box, Typography, Button, SxProps, Theme } from "@mui/material";
+import { Modal, Box, Typography, Button } from "@mui/material";
 import DeleteIcon from "@mui/icons-material/Delete";
 import AddIcon from "@mui/icons-material/Add";
 
@@ -10,21 +10,19 @@ interface CustomModalProps {
   onClose: () => void;
   onConfirm?: () => void;
   type?: "delete" | "add";
-  //sx?: SxProps;
-  animationStyle?: SxProps;
 }
 
-const style: SxProps = {
-  position: "absolute" as const,
-  top: "50%",
-  left: "50%",
-  transform: "translate(-50%, -50%)",
-  width: 400,
-  // bgcolor: "background.paper",
-  borderRadius: "8px",
-  boxShadow: 24,
-  p: 4,
-  transition: "all 0.3s ease-out",
+const style = {
+  // position: "absolute" as const,
+  // top: "50%",
+  // left: "50%",
+  // width: 400,
+  // // bgcolor: "background.paper",
+  // borderRadius: "8px",
+  // boxShadow: 24,
+  // p: 4,
+  // transform: open ? "translateY(0) scale(1)" : "translateY(-20px) scale(0.8)",
+  // transition: "transform 0.7s ease-out",
 };
 
 const CustomModal: React.FC<CustomModalProps> = ({
@@ -34,8 +32,6 @@ const CustomModal: React.FC<CustomModalProps> = ({
   onClose,
   onConfirm,
   type,
-  //sx,
-  animationStyle,
 }) => {
   const renderIcon = () => {
     switch (type) {
@@ -49,7 +45,22 @@ const CustomModal: React.FC<CustomModalProps> = ({
   };
   return (
     <Modal open={open} onClose={onClose}>
-      <Box sx={style}>
+      <Box
+        sx={{
+          position: "absolute" as const,
+          top: "50%",
+          left: "50%",
+          width: 400,
+          bgcolor: "background.paper",
+          borderRadius: "8px",
+          boxShadow: 24,
+          p: 4,
+          transform: open
+            ? "translateY(0) scale(1)"
+            : "translateY(-200px) scale(0.1)",
+          transition: "transform 1000s ease-out",
+        }}
+      >
         <Typography variant="h6" component="h2" gutterBottom>
           {renderIcon()}
           {title}
