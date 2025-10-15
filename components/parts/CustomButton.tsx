@@ -31,7 +31,7 @@ const CustomButton: React.FC<CustomButtonProps> = ({
         color={color}
         variant="outlined"
         {...props}
-        sx={{ ...sx, transition: "transform 0.2s, background-color 0.3s" }}
+        sx={{ ...sx, transition: "transform 0.2s, background-color 0.3s", overflow: "visible" }}
       ></Button>
     </>
   );

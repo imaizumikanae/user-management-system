@@ -105,17 +105,17 @@ const UserList: React.FC<UserListProps> = ({ users }) => {
       left: "50%",
       width: 0,
       height: 0,
-      background: "rgba(0,0,0,0.15)",
-      borderRadius: "50%",
+      background: "rgba(188, 133, 30, 0.15)",
+      borderRadius: "inherit",
       transform: "translate(-50%, -50%)",
-      transition: "width 0.4s ease, height 0.4s ease, opacity 0.4s ease",
+      transition: "width 1s ease, height 1s ease, opacity 1s ease",
       opacity: 0,
       pointerEvents: "none",
-      zIndex: 0,
+      zIndex: 2,
     },
     "&:hover::after": {
-      width: "300%",
-      height: "300%",
+      width: "100%",
+      height: "100%",
       opacity: 1,
     },
   };
@@ -180,6 +180,7 @@ const UserList: React.FC<UserListProps> = ({ users }) => {
 
       {displayUsers.map((user) => (
         <CustomCard
+          id={user.id}
           key={user.id}
           title={user.name}
           description={
@@ -204,14 +205,7 @@ const UserList: React.FC<UserListProps> = ({ users }) => {
                 component={Link}
                 href={`/users/${user.id}/details`}
                 startIcon={<VisibilityIcon className="rotate-icon" />}
-                sx={{
-                  "& .rotate-icon": {
-                    transition: "transform 1s ease",
-                  },
-                  "&:hover .rotate-icon": {
-                    transform: "rotate(180deg)",
-                  },
-                }}
+                sx={hoverEffects}
               >
                 詳細
               </CustomButton>
@@ -223,14 +217,7 @@ const UserList: React.FC<UserListProps> = ({ users }) => {
                 size="small"
                 onClick={() => deleteUser(user.id)}
                 startIcon={<DeleteIcon className="rotate-icon" />}
-                sx={{
-                  "& .rotate-icon": {
-                    transition: "transform 1s ease",
-                  },
-                  "&:hover .rotate-icon": {
-                    transform: "rotate(180deg)",
-                  },
-                }}
+                sx={hoverEffects}
               >
                 削除
               </CustomButton>
